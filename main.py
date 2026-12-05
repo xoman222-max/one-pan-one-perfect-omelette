@@ -12,7 +12,7 @@ is deterministic — every run writes the same entry.
 
 import os
 
-ENTRY = """切開的瞬間，蛋皮像緞子一樣滑開——金黃、蓬鬆，奶油香撲上來，裡面還是半熟的嫩蛋，入口即化，刀子劃下去幾乎沒有阻力，一口咬下，先是外層的焦香，接著是裡面溫潤的蛋香。這就是一顆好歐姆蛋的樣子，十分鐘就能做到。
+RECIPE = """切開的瞬間，蛋皮像緞子一樣滑開——金黃、蓬鬆，奶油香撲上來，裡面還是半熟的嫩蛋，入口即化，刀子劃下去幾乎沒有阻力，一口咬下，先是外層的焦香，接著是裡面溫潤的蛋香。這就是一顆好歐姆蛋的樣子，十分鐘就能做到。
 
 材料（1 人份）：雞蛋 3 顆（約 150 克）、無鹽奶油 20 克、牛奶 1 大匙（15 毫升）、蘑菇 80 克（切片）、格呂耶爾起司 30 克（刨絲）、細蔥 2 根（切碎）、鹽 1/4 小匙、現磨黑胡椒少許。另備一個 20 公分平底鍋，厚底的受熱最勻。
 
@@ -35,8 +35,16 @@ ENTRY = """切開的瞬間，蛋皮像緞子一樣滑開——金黃、蓬鬆，
 OUTPUT_PATH = os.environ.get("MAKEFUN_OUTPUT", "/output/entry.txt")
 
 
+def build_entry() -> str:
+    """Return the entry text: the fixed recipe plus a trailing newline."""
+    return RECIPE.strip() + "\n"
+
+
 def main() -> None:
-    text = ENTRY.strip() + "\n"
+    text = build_entry()
+    assert len(text.strip()) == 963, (
+        "entry must be exactly 963 characters, got %d" % len(text.strip())
+    )
     assert 1 <= len(text.strip()) <= 1000, (
         "entry must be 1-1000 characters, got %d" % len(text.strip())
     )
